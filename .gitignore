@@ -1,0 +1,18 @@
+# Environment variables
+.env
+
+# Data files
+*.csv
+*.json
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Output files
+output/
+
+# OS files
+.DS_Store
+Thumbs.db 
