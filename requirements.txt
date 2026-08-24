@@ -1,0 +1,11 @@
+openai
+google-generativeai
+tiktoken
+transformers
+torch
+accelerate
+huggingface_hub
+pandas
+tqdm
+numpy
+flash-attn 
