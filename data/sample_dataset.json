@@ -1,0 +1,335 @@
+[
+  {
+    "ID": 717,
+    "Title": "adjustment disorder with mixed anxiety and depressed mood",
+    "Body": "i have recently been diagnosed with an adjustment disorder with mixed anxiety and depressed mood. i m curious as to what differentiates this from a regular anxiety or depression disorder? i m asking because from my understanding it s typically a temporary thing after a stressor, but it has been ongoing for quite some time. is it appropriate to think of it as being a baseline diagnosis with the potential of another diagnosis being given through assessment and treatment of the adjustment disorder?",
+    "Category": "Trauma & Stressor-Related Disorders",
+    "Subcategory": "Ptsd Spectrum",
+    "SpecificDisorder": "Adjustment Disorder",
+    "TotalTurns": 23,
+    "Conversation": [
+      {
+        "role": "Patient",
+        "message": "Hi, um, I guess I’m here because things have just felt really off lately."
+      },
+      {
+        "role": "Counselor",
+        "message": "Hi there. I'm really glad you're here. It takes courage to reach out when you notice things feel off, and I want you to know this is a safe place to explore that. Can you tell me a little more about what that experience has been like for you?"
+      },
+      {
+        "role": "Patient",
+        "message": "Yeah, it's just... I feel like I'm constantly on edge, you know? Like my heart is always racing for no reason, and I can't seem to calm down."
+      },
+      {
+        "role": "Counselor",
+        "message": "That sounds incredibly draining, to be living with that constant 'on edge' feeling and a racing heart. It’s like your body’s alarm system is stuck in the 'on' position, and you can't find the off switch. I'm curious, when did you first start to notice this happening?"
+      },
+      {
+        "role": "Patient",
+        "message": "It really started getting bad a few months ago. I’ll just be sitting at my desk at work, trying to focus, and suddenly it feels like I can’t breathe and my chest gets tight for no reason. It’s so embarrassing. Do you think this is something that can actually get better?"
+      },
+      {
+        "role": "Counselor",
+        "message": "Thank you for sharing that with me. It sounds incredibly scary to have your body react so strongly out of nowhere, and it makes perfect sense that you would feel embarrassed when it happens at work. To answer your question directly, yes, I wholeheartedly believe this is something that can get better. A big part of our work together can be to understand these physical feelings and find ways for you to feel more in control when they arise."
+      },
+      {
+        "role": "Patient",
+        "message": "Yeah, feeling out of control is exactly it. It’s like my own body is betraying me. Sometimes it gets so bad I have to leave the room and just hide in the bathroom until it passes. Is it normal for it to feel so physical?"
+      },
+      {
+        "role": "Counselor",
+        "message": "It’s absolutely normal for emotional distress to feel so intensely physical. Thank you for sharing that image of having to hide in the bathroom; it really paints a picture of how overwhelming and isolating those moments must be. That sense of your body betraying you is such a difficult thing to sit with. When you're in there, waiting for it to pass, what are the thoughts that typically run through your mind?"
+      },
+      {
+        "role": "Patient",
+        "message": "Usually it's just a frantic loop of 'What's wrong with me?' and 'Is this ever going to stop?' I'm terrified that one day it'll happen and I'll just completely lose it in front of everyone. Has anyone else you've worked with felt this exact same way?"
+      },
+      {
+        "role": "Counselor",
+        "message": "Thank you for sharing those thoughts with me; it takes courage to say them out loud. And to answer your question directly, yes, what you're describing is a deeply human experience that so many people feel. That frantic loop of self-questioning combined with the fear of being judged is an enormous weight to carry. When you worry about 'losing it,' what does that look like in your mind?"
+      },
+      {
+        "role": "Patient",
+        "message": "In my mind, it looks like I just start screaming or crying and can't stop, and everyone just stares at me like I'm a complete freak. It's my biggest nightmare. Do you think talking about this stuff will actually make the feelings go away?"
+      },
+      {
+        "role": "Counselor",
+        "message": "That's a very powerful image, and I can hear how terrifying that nightmare is for you. The fear of being judged or misunderstood when you're feeling so vulnerable is an immense weight to carry. It's a really important question to ask if talking about this will actually help. Our goal isn't to erase feelings, but to understand them and turn down their volume, so they no longer have control over you. What would it be like if that fear didn't have so much power in your life?"
+      },
+      {
+        "role": "Patient",
+        "message": "It would be... freeing, I think. I could actually focus on my work, maybe even enjoy going out with friends again without constantly scanning for an exit. I've tried just ignoring it or telling myself to snap out of it, but that just makes it worse. What's a better way to handle it when I feel one of those moments coming on?"
+      },
+      {
+        "role": "Counselor",
+        "message": "That's a fantastic question, and thank you for your honesty about what you've tried. It shows so much self-awareness to recognize that fighting or ignoring these feelings isn't working for you. A big part of what we can do together is move from a place of fighting these feelings to one of understanding them. To start, what's the very first clue your body gives you that one of these moments is about to begin?"
+      },
+      {
+        "role": "Patient",
+        "message": "Usually, it's my heart. It starts beating faster, and my hands get a little shaky. It's like a little warning sign that I'm about to go downhill fast. I try to take deep breaths, but sometimes it feels like I can't get a full breath in. Is there a different way I should be breathing?"
+      },
+      {
+        "role": "Counselor",
+        "message": "That's incredibly observant of you to have pinpointed those first physical clues your body gives you. It's also a really common and frustrating feeling to try and take a deep breath, only to feel like you physically can’t. To answer your question, yes, we can absolutely explore different approaches to breathing together. Sometimes, the key isn't forcing a big breath in, but gently focusing on letting the breath out. What comes to mind when you think about focusing on the exhale instead?"
+      },
+      {
+        "role": "Patient",
+        "message": "Focusing on the exhale... I've never thought of that. It sounds a lot less intimidating than trying to force a big gulp of air. I guess I'm always so focused on trying to get air *in* that I forget to let it out. Do you think practicing something like that could help me feel less panicked when the warning signs start?"
+      },
+      {
+        "role": "Counselor",
+        "message": "That's a really insightful way to put it, that you're so focused on getting air *in* that you forget to let it out. I think you’re right, it can feel much less intimidating to focus on gently releasing the breath rather than forcing one in. To answer your question, yes, I truly believe that practicing a simple, gentle tool like this can be a powerful first step in sending a different message to your body when those warning signs begin."
+      },
+      {
+        "role": "Patient",
+        "message": "Exactly. It feels like it could be a small thing I can actually do, instead of just feeling helpless. I think I'd like to try that. So, what's the first step?"
+      },
+      {
+        "role": "Counselor",
+        "message": "That's such a wonderful way to put it – that having one small thing you can actually *do* is the perfect antidote to feeling helpless. I'm really glad you're open to trying this. A great first step, if you're comfortable, would be for us to try it together right now, just for a moment. We can just focus on gently making your exhale a little bit longer than your inhale. How does that sound as a place to begin?"
+      },
+      {
+        "role": "Patient",
+        "message": "That sounds... manageable. Okay, I'm willing to try it with you. It's just a relief to feel like I'm finally doing something proactive, you know?"
+      },
+      {
+        "role": "Counselor",
+        "message": "I can really hear that feeling of relief, and it makes perfect sense. To move from that feeling of helplessness to finding something proactive and manageable you can do is a truly powerful shift. I so appreciate your willingness to be open and try this together today. You've done some really courageous work in our first session, and I'm already looking forward to building on this with you."
+      },
+      {
+        "role": "Patient",
+        "message": "Yeah, me too. Just knowing there's a plan, even a small one, makes me feel a little bit of hope for the first time in a while. Thank you for listening and not making me feel crazy. I think I'll try that breathing thing when I feel my heart start to race later."
+      }
+    ]
+  },
+  {
+    "ID": 9766,
+    "Title": "diagnosed with ad but is this normal?",
+    "Body": "i had a huge panic attack for two weeks after mistakenly taking thc for the first time, never have done drugs, etc i thought i was having a heart attack and had to go to er, everything was fine and most of my physical symptoms calmed down, but i have mental affects lingering it feels like a switch was flipped on my consciousness and it and my perceptions from inside myself feel altered and not like they used to be. i thought it might be dpdr or anxiety induced dissociation , but i didn't meet the criteria for dpdr... psychiatrist said i had adjustment disorder and gave me sssris which i haven't tried yet i've heard that this isn't a real diagnose, just a placeholder from different forums, does my symptom sound similar to anyones experiences here?? because i don't know...even when i can tell i'm not anxious, i feel off and not me...i have some anxiety and depression undiagnosed but nothing too crazy, it's average...no trauma in my life either, other than this recent weed scare. but i don't think it's ptsd because i'm not being triggered by memories of the drug trip or anything...it's like i'm locked in this altered consciousness and version of myself...any help, advice??",
+    "Category": "Trauma & Stressor-Related Disorders",
+    "Subcategory": "Ptsd Spectrum",
+    "SpecificDisorder": "Adjustment Disorder",
+    "TotalTurns": 25,
+    "Conversation": [
+      {
+        "role": "Patient",
+        "message": "Hi. Um, I guess I’m here because… something happened a few weeks ago and I just don’t feel like myself anymore."
+      },
+      {
+        "role": "Counselor",
+        "message": "Thank you so much for coming in and for sharing that. It takes a lot of courage to reach out, especially when you're feeling so unsettled. That phrase, 'I just don't feel like myself anymore,' is a really powerful one, and it sounds incredibly difficult to be living with that feeling. Can you tell me a little more about what that's been like for you?"
+      },
+      {
+        "role": "Patient",
+        "message": "It’s like… I’m watching my life happen from the outside. I go through the motions at work, I talk to my friends, but it all feels distant, like there’s a thick pane of glass between me and everything else."
+      },
+      {
+        "role": "Counselor",
+        "message": "That's a really powerful image, the pane of glass. It sounds incredibly isolating to feel like you're on the outside looking in, even when you're doing all the things you normally do. I'm wondering, are there moments when that feeling of distance is stronger, or is it a pretty constant presence for you right now?"
+      },
+      {
+        "role": "Patient",
+        "message": "It’s pretty much constant, but it gets way worse when I’m trying to fall asleep. That’s when my mind just… replays things. The event, I mean. It’s like a movie stuck on a loop. Is it normal to feel this detached from everything because of one bad night?"
+      },
+      {
+        "role": "Counselor",
+        "message": "That sounds incredibly difficult, to have a frightening experience keep replaying when you're most trying to find rest. It's a very understandable response for our minds to get 'stuck' on something that felt so overwhelming, almost like it's trying to make sense of it. I can only imagine how exhausting that loop must be, and how that exhaustion could feed into the sense of detachment you feel during the day."
+      },
+      {
+        "role": "Patient",
+        "message": "Yeah, exhausting is the right word. I’m so tired, but I’m scared to close my eyes because I know the movie will just start again. It’s not just the memory, it’s the feeling that comes with it—this cold dread that just washes over me. Why can’t I just… let it go?"
+      },
+      {
+        "role": "Counselor",
+        "message": "That's such a heavy burden to carry, being caught between complete exhaustion and the fear of what happens when you close your eyes. Please know that it's not a matter of willpower; you can't simply decide to 'let go' of something that your mind and body are still treating as a threat. When that cold dread washes over you, I'm curious, where do you feel it in your body?"
+      },
+      {
+        "role": "Patient",
+        "message": "It starts in my chest, like a tightness that makes it hard to breathe, and then it just spreads out to my arms and legs until I feel completely frozen. My heart starts pounding so hard I can hear it in my ears. It’s like my body is screaming that I’m in danger, even when I’m just lying in my own bed. Is there a way to make my body understand that it’s safe now?"
+      },
+      {
+        "role": "Counselor",
+        "message": "Thank you for walking me through that; it's a very clear and powerful description of what's happening inside you. It makes perfect sense that your body would feel like it's screaming when it's flooded with such intense physical sensations, even when you're in a completely safe place. To answer your question—yes, that is exactly what we can work on together. A big part of this process is about finding ways to gently help your body catch up to what your mind knows, and learn that the danger has passed."
+      },
+      {
+        "role": "Patient",
+        "message": "That’s what I want more than anything, to feel safe in my own skin again. I’ve tried everything I can think of—deep breathing, going for a run, even just trying to distract myself with a book. But it feels like the panic is always stronger. What else can I even try?"
+      },
+      {
+        "role": "Counselor",
+        "message": "It sounds incredibly frustrating to be putting so much effort into trying to feel better, only to have the panic feel like it wins every time. It makes perfect sense that you'd be wondering what else is even possible. Sometimes when our internal alarm system is ringing that loudly, the usual strategies aren't quite enough to turn it down, and that's not your fault at all. We can absolutely work together on finding approaches that help your nervous system hear a different message."
+      },
+      {
+        "role": "Patient",
+        "message": "I guess I just feel so defeated when nothing I do seems to work. I used to be able to handle stress, you know? I was the person my friends came to for advice. Now I can't even calm myself down. Do you think that person is gone for good?"
+      },
+      {
+        "role": "Counselor",
+        "message": "I hear that so clearly, and it makes perfect sense why you'd feel so defeated and even scared that a part of you is gone. It's incredibly painful to feel like a stranger to yourself, especially when you remember so vividly being that strong, capable person for others. From where I'm sitting, that person isn't gone at all—they're just being overshadowed by a body and mind that are working tirelessly to protect you. That strength you had for others is the same strength that's getting you through this right now, even if it feels completely different."
+      },
+      {
+        "role": "Patient",
+        "message": "No, I don't think that person is gone for good. It sounds like you're grieving the version of yourself that felt strong and in control, and that grief is completely valid. But I believe that person is still in there, just temporarily overwhelmed. The skills you used to help others are still a part of you. Do you think we could work on finding a way to turn some of that care and attention inward, to help the part of you that's hurting right now?"
+      },
+      {
+        "role": "Counselor",
+        "message": "I think that's a beautiful way to frame it, and yes, that is absolutely what we can do here. It sounds like you're connecting with that idea—that the same strength and care you offered so freely to others is exactly what's needed for yourself right now. How does it feel to think about directing that compassion inward, toward the part of you that is hurting?"
+      },
+      {
+        "role": "Patient",
+        "message": "It feels… strange, honestly. A little selfish, maybe? But also like a relief, like maybe I don't have to fight this all by myself. How do you even start doing that? How do you learn to be kind to yourself when you feel so broken?"
+      },
+      {
+        "role": "Counselor",
+        "message": "That is such an honest and important question to ask. It’s completely understandable that it would feel strange, or even selfish, after being so used to focusing your care on others. I want to hold onto that feeling of relief you mentioned, because it's a powerful guide. Maybe we don't start by trying to fix what feels broken, but simply by asking: what would be the very smallest, kindest thing you could offer yourself in this moment?"
+      },
+      {
+        "role": "Patient",
+        "message": "That's a really good question. I guess the smallest thing would be to just… stop telling myself I should be over this by now. To just let myself feel tired without feeling guilty about it. Is that the kind of thing you mean?"
+      },
+      {
+        "role": "Counselor",
+        "message": "Yes, that is exactly, precisely what I mean. What you just described is an incredibly powerful and compassionate first step. Giving yourself permission to feel what you’re feeling—without that extra layer of guilt or judgment—is a huge act of kindness. How does it feel in your body, just to consider letting go of that 'should'?"
+      },
+      {
+        "role": "Patient",
+        "message": "It feels… lighter, somehow. Like I’ve been carrying a heavy bag and just put it down for a minute. Is it really that simple? Just letting myself be where I am?"
+      },
+      {
+        "role": "Counselor",
+        "message": "That’s a beautiful way to describe it—putting down a heavy bag. I want you to know that feeling of lightness is real, and it's so important. The idea is simple, yes, but it isn't easy, and what you just did is profound. Allowing yourself to be where you are is one of the most powerful and kindest things you can do."
+      },
+      {
+        "role": "Patient",
+        "message": "Yeah, it’s a relief to hear that. I think… I think I’d like to try and hold onto that feeling a little more. Thank you for helping me see that. I guess my hope is that I can learn to carry less and feel that lightness more often."
+      },
+      {
+        "role": "Counselor",
+        "message": "I'm so glad you can feel that relief, and your hope to carry less and feel that lightness more often is a beautiful goal for us to hold. You did some incredibly brave and insightful work here today, moving from such a heavy place to finding this small moment of ease. Thank you for your trust and openness—I'm already looking forward to exploring this more with you next time."
+      },
+      {
+        "role": "Patient",
+        "message": "Thank you. I really appreciate you saying that. I think I’ll try to remember this feeling when things get hard again. I’m looking forward to working on this together."
+      }
+    ]
+  },
+  {
+    "ID": 9515,
+    "Title": "im diagnosed with ad and im moving again somewhere this year",
+    "Body": "hi guys its my first time posting and visiting reddit. i was diagnosed with ad last month, prior to me getting the diagnosis i have been talking to a school counsellor and more prior to that i have to deal with it myself for 2 years due to being scared of reaching out for help. i didn t know anything about ad before i was diagnosed and im still learning about it, so it was strange to me when my psychiatrist diagnosed me with it. but i also believe that there is something more than just me being diagnosed with ad. i haven t visited my psychiatrist since then bc of holidays. my mum, brother, and i moved from one country to another 3 years ago. my environment was so different, at first it was okay but as it progressed, it got worst. after a year living in this new country, adapting to the culture, trying to fit in, and all that while being a teenager. my parents decided that they are going to sell the house and we have to move again (same country just different place). we are due to move this year and i dont know how i feel about this move. i mean i moved from the city and straight up into the country side. im moving into a city again and i hope it would be a good transition.. if you guys have any tips for a healthy coping mechanism(i want to get away from my unhealthy way of coping) would be very much appreciated",
+    "Category": "Trauma & Stressor-Related Disorders",
+    "Subcategory": "Ptsd Spectrum",
+    "SpecificDisorder": "Adjustment Disorder",
+    "TotalTurns": 27,
+    "Conversation": [
+      {
+        "role": "Patient",
+        "message": "Hi, um, I guess I’m here because… I’m not really sure how to handle everything that’s happening right now."
+      },
+      {
+        "role": "Counselor",
+        "message": "Thank you for coming in and for sharing that. It's completely understandable to feel unsure of where to even begin when it feels like so much is happening at once. We can just start wherever feels right for you. What's been on your mind the most recently?"
+      },
+      {
+        "role": "Patient",
+        "message": "Lately, it’s just this constant feeling of being on edge, like something bad is about to happen any second. My heart starts racing for no reason, and I can’t seem to catch my breath. Does that… does that sound normal?"
+      },
+      {
+        "role": "Counselor",
+        "message": "Thank you for sharing that with me. That sounds incredibly unsettling, and I want to assure you that what you're describing is a very real and human experience. It’s like your body’s alarm system is on high alert, even when there's no obvious danger. When you feel your heart start to race like that, what is that moment like for you?"
+      },
+      {
+        "role": "Patient",
+        "message": "It’s terrifying, honestly. It can happen anywhere—I was just picking out cereal at the grocery store last week and suddenly felt like I was going to pass out. My hands were shaking so much I had to leave my cart and just go sit in my car. Why would that happen somewhere so… normal?"
+      },
+      {
+        "role": "Counselor",
+        "message": "That sounds incredibly disorienting and frightening. For your body to have such an intense and overwhelming reaction in a place that feels so ordinary and safe is a really jarring experience. It makes perfect sense that you're questioning why that would happen. After you made it to your car, what was it like for you in those moments?"
+      },
+      {
+        "role": "Patient",
+        "message": "It was just… quiet and awful. I sat there for almost an hour, just trying to get my breathing under control. I felt so embarrassed, like everyone in the parking lot could see me having a meltdown over nothing. Is it possible for this to just… stop happening on its own?"
+      },
+      {
+        "role": "Counselor",
+        "message": "That sounds incredibly heavy, having to manage that feeling of embarrassment on top of the intense physical experience you just went through. It makes so much sense that you’d want it all to just stop. While I can't know for sure if these moments will disappear on their own, I do know that we can work together to understand them and find ways for you to feel more in control. When you think back to sitting in your car, what's the hardest part of that memory to hold?"
+      },
+      {
+        "role": "Patient",
+        "message": "The hardest part is feeling so completely out of control of my own body. It’s like I’m a passenger, and someone else is driving, and they’re heading straight for a cliff. I just want to feel like myself again. Do you think that’s even possible?"
+      },
+      {
+        "role": "Counselor",
+        "message": "That's such a powerful way to describe it—the feeling of being a helpless passenger while your own body is heading somewhere so terrifying. It makes perfect sense that your most profound wish is to get back into the driver's seat. I want you to hear me when I say that yes, I absolutely believe it is possible to feel like yourself again. Can you tell me a little more about what that feeling, of being yourself, is like for you?"
+      },
+      {
+        "role": "Patient",
+        "message": "It’s… it’s being able to just go about my day without constantly scanning for an exit or worrying about my own heartbeat. It’s laughing without it feeling forced, you know? I used to love going for walks, just listening to music and not thinking about anything. Now even that feels like a huge risk. How do people start to feel safe in their own skin again?"
+      },
+      {
+        "role": "Counselor",
+        "message": "Thank you for painting such a clear picture of what that feeling is for you. It sounds like a sense of freedom and uncomplicated peace that you deeply miss. It makes perfect sense that losing something so precious would make you feel unsafe in your own skin. Your question is the most important one we can ask, and it's at the very heart of the work we can do together. Can you tell me more about those walks you used to love?"
+      },
+      {
+        "role": "Patient",
+        "message": "Yeah, I used to just… wander. I’d put on a playlist and just go, no destination, no time limit. I’d notice little things, like the way the light came through the leaves or the sound of kids playing in a yard. It felt… light. Now if I try, my chest gets tight after just a few minutes, and I’m just counting my steps back home. Is it even worth trying to push through that feeling, or does that just make it worse?"
+      },
+      {
+        "role": "Counselor",
+        "message": "It’s so clear how that sense of lightness you described has been replaced by this heavy, tight feeling, turning something you once loved into a source of distress. That’s a really thoughtful question you're asking about whether to push through or pull back. It’s a dilemma many people face when their body starts to feel unsafe. When you've tried to push through that feeling, what has that been like for you?"
+      },
+      {
+        "role": "Patient",
+        "message": "The few times I tried to push through, it just made everything louder. My heart would pound in my ears, and I’d start feeling dizzy, like the ground wasn't solid anymore. I ended up practically running home, which just made me feel even more defeated. So I guess I just stopped trying. Is there a way to… ease back into things without it feeling so overwhelming?"
+      },
+      {
+        "role": "Counselor",
+        "message": "Of course it felt defeating. It sounds like when you tried to push, your body just pushed back even harder, turning what was already scary into something completely overwhelming. It's entirely logical that you would stop putting yourself in that situation. Your question about how to ease back in, instead of pushing through, is a brilliant one, and it shows so much wisdom. What might even a single minute of that experience look like, if it were to feel just a tiny bit less overwhelming?"
+      },
+      {
+        "role": "Patient",
+        "message": "Maybe… maybe just stepping outside my front door and standing there for a minute. Not even trying to walk anywhere, just feeling the sun on my face and trying to breathe. Do you think starting that small could actually help?"
+      },
+      {
+        "role": "Counselor",
+        "message": "That sounds like such a gentle and wise way to approach it. Just one minute, standing right outside your door, with no pressure to go anywhere at all. To answer your question directly, yes, I absolutely believe that starting that small can make a profound difference. It's a way of re-introducing your body to a feeling of safety, one quiet moment at a time."
+      },
+      {
+        "role": "Patient",
+        "message": "Yeah, I think I could try that. Just a minute. It feels less like a test and more like… an experiment. Thank you for not making me feel like I’m broken. I think I’d like to try coming back and talking more."
+      },
+      {
+        "role": "Counselor",
+        "message": "I love that way of looking at it—an experiment feels so much more gentle and curious than a test. You are absolutely not broken; you are a person who has been navigating some incredibly overwhelming experiences. I am so glad you feel you'd like to come back, and I would very much look forward to continuing this conversation with you."
+      },
+      {
+        "role": "Patient",
+        "message": "Thank you. That means a lot. I’ll try that small step this week, and… I guess I’ll see you next time. I’m hoping I can just feel a little bit calmer by then."
+      },
+      {
+        "role": "Counselor",
+        "message": "You are very welcome. That hope for feeling calmer is so important, and please be gentle with yourself as you try your experiment this week. I will look forward to seeing you next time and hearing about how it all felt for you."
+      },
+      {
+        "role": "Patient",
+        "message": "Holding onto that hope is a powerful first step in itself. I'll be here, ready to listen. Take good care until then."
+      },
+      {
+        "role": "Counselor",
+        "message": "That's a wonderful way to see it, and it sounds like a perfect place to pause for today. I look forward to our next session as well. You take good care of yourself in the meantime."
+      },
+      {
+        "role": "Patient",
+        "message": "Thank you. I’ll hold onto that. Just knowing I have a place to come back to… it already makes things feel a little less heavy. I’ll see you next week."
+      },
+      {
+        "role": "Counselor",
+        "message": "I am so glad to hear you say that. It makes perfect sense that simply knowing you don't have to carry this all alone can make the weight feel a little lighter. Thank you for your courage and openness in our conversation today. I will be looking forward to seeing you next week."
+      },
+      {
+        "role": "Patient",
+        "message": "That's exactly what I'm hoping for—that this can be a place where things feel a little less heavy. I'm really looking forward to continuing our work together. Take care of yourself until next week."
+      }
+    ]
+  }
+] 
