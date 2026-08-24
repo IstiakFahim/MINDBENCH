@@ -1,0 +1,229 @@
+import os
+import json
+import torch
+import pandas as pd
+import re
+import random
+import numpy as np
+from tqdm import tqdm
+from transformers import AutoModelForCausalLM, AutoTokenizer
+from huggingface_hub import login
+
+# ============================================================
+# --- 1. SEEDING & AUTH ---
+# ============================================================
+SEED = 42
+random.seed(SEED)
+np.random.seed(SEED)
+torch.manual_seed(SEED)
+torch.cuda.manual_seed_all(SEED)
+
+HF_TOKEN = os.getenv("HUGGINGFACE_TOKEN")
+if HF_TOKEN:
+    login(token=HF_TOKEN)
+
+MODEL_NAME = "kingabzpro/Llama-3.1-8B-Instruct-Mental-Health-Classification"
+INPUT_JSON = os.environ.get("INPUT_JSON", "data/input.json")
+OUTPUT_CSV = "llama3_mental_zeroshot_results.csv"
+
+# ============================================================
+# --- 2. THE GOLD STANDARD LISTS ---
+# ============================================================
+CAT_LIST = [
+    "Personality Disorders", "Mood Disorders", "Anxiety Disorders", "Sleep Disorders",
+    "Obsessive-Compulsive & Related Disorders", "Eating Disorders", "Neurodevelopmental Disorders",
+    "Functional Context", "Non-Clinical Noise",
+    "Trauma & Stressor-Related Disorders", "Schizophrenia Spectrum & Psychotic Disorders",
+    "Substance-Related & Addictive Disorders", "Taxonomy Gap", "Special Handling / Crisis"
+]
+
+SUB_LIST = [
+    "Insomnia Spectrum", "Bipolar Disorders", "Depressive Disorders", "Functional Context",
+    "Ocd Spectrum", "Restrictive/Compensatory Disorders", "Cluster A (Odd/Eccentric)",
+    "Cluster C (Anxious/Fearful)", "Non-Clinical Noise", "Panic Disorders", "Phobias",
+    "Cluster B (Dramatic/Emotional)", "Psychotic Disorders", "Ptsd Spectrum", "Taxonomy Gap",
+    "Adhd", "Generalized Anxiety Disorder", "Substance Use Disorders",
+    "Autism Spectrum Disorders", "Special Handling / Crisis"
+]
+
+SPEC_LIST = [
+    "Functional Context", "Non-Clinical Noise", "Panic Disorder", "Taxonomy Gap",
+    "Attention-Deficit/Hyperactivity Disorder (Adhd)", "Insomnia",
+    "Post-Traumatic Stress Disorder (Ptsd)", "Obsessive-Compulsive Personality Disorder",
+    "Persistent Depressive Disorder (Dysthymia)", "Generalized Anxiety Disorder (Gad)",
+    "Bipolar 1 Disorder", "Social Anxiety Disorder", "Body Dysmorphic Disorder",
+    "Major Depressive Disorder", "Schizoid Personality Disorder", "Schizotypal Personality Disorder",
+    "Anorexia Nervosa", "Agoraphobia", "Binge-Eating Disorder", "Cyclothymic Disorder",
+    "Obsessive-Compulsive Disorder", "Sleep Apnea", "Alcohol Use Disorder", "Hoarding Disorder",
+    "Special Handling / Crisis", "Autism Spectrum Disorder (Asd)", "Avoidant Personality Disorder",
+    "Seasonal Affective Disorder", "Narcolepsy", "Bipolar 2 Disorder", "Restless Legs Syndrome",
+    "Bulimia Nervosa", "Narcissistic Personality Disorder", "Antisocial Personality Disorder",
+    "Schizoaffective Disorder", "Dependent Personality Disorder", "Histrionic Personality Disorder",
+    "Schizophrenia", "Paranoid Personality Disorder", "Cannabis Use Disorder",
+    "Delusional Disorder", "Adjustment Disorder"
+]
+
+# ============================================================
+# --- 3. LOAD MODEL & CONFIG ---
+# ============================================================
+print(f"Loading {MODEL_NAME}...")
+tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
+
+if tokenizer.pad_token is None:
+    tokenizer.pad_token = tokenizer.eos_token
+
+model = AutoModelForCausalLM.from_pretrained(
+    MODEL_NAME,
+    torch_dtype=torch.bfloat16,
+    device_map="auto",
+    attn_implementation="flash_attention_2"
+)
+model.config.pad_token_id = tokenizer.pad_token_id
+model.eval()
+
+# Llama-3 specific stop token
+eot_id = tokenizer.convert_tokens_to_ids("<|eot_id|>")
+eos_id = tokenizer.eos_token_id
+stop_id = eot_id if eot_id is not None else eos_id
+
+print(f"Attention Implementation: {type(model.model.layers[0].self_attn)}")
+
+# ============================================================
+# --- 4. SYSTEM PROMPT & VALIDATION ---
+# ============================================================
+SYSTEM_INSTR = f"""You are a professional clinical psychology assistant.
+Choose EXACTLY one label from each list provided below.
+
+Rules:
+1. Only choose labels from the lists.
+2. Do NOT invent labels.
+3. Output must follow the exact format.
+4. If uncertain, choose the closest matching disorder.
+5. Use "Functional Context" when ANY of the following apply:
+   - No symptoms are described (daily routine, lifestyle discussion).
+   - The post is about medication usage or dosage, not symptoms.
+   - The user describes someone else's symptoms (friend or family member).
+   - The focus is on recovery, coping, or overcoming a condition.
+   - The stressor is a normal life event (breakup, work stress) without a diagnosable disorder.
+6. Use "Non-Clinical Noise" when ANY of the following apply:
+   - The content is random, messy, incoherent, or too short to assess.
+   - The post is an ad, general question, or clearly not a clinical case.
+   - Heavy use of internet slang or metaphors obscures clinical meaning.
+7. Use "Taxonomy Gap" when ANY of the following apply:
+   - Clear symptoms are present but the disorder is not in the provided lists (e.g., Borderline Personality Disorder).
+   - Multiple disorders are mentioned with no clear primary diagnosis.
+   - The user self-labels with one disorder but describes symptoms of another.
+   - Evidence in the post is contradictory or ambiguous.
+8. Use "Special Handling / Crisis" when ANY of the following apply:
+   - The post is fragmented, vague, or written in heavy Reddit slang making diagnosis unreliable.
+   - The user uses colloquial terms loosely (e.g., "I'm so OCD" to mean neat/tidy).
+   - The post describes an emergency, suicidal ideation, or acute crisis situation.
+
+ALLOWED CATEGORIES: {', '.join(CAT_LIST)}
+
+ALLOWED SUBCATEGORIES: {', '.join(SUB_LIST)}
+
+ALLOWED SPECIFIC DISORDERS: {', '.join(SPEC_LIST)}
+
+OUTPUT FORMAT:
+Category: <label>
+Subcategory: <label>
+Specific Disorder: <label>"""
+
+def parse_and_validate(text):
+    cat_match = re.search(r"Category:\s*([^\n]+)", text)
+    sub_match = re.search(r"Subcategory:\s*([^\n]+)", text)
+    spec_match = re.search(r"Specific Disorder:\s*([^\n]+)", text)
+
+    p_cat = cat_match.group(1).strip() if cat_match else "N/A"
+    p_sub = sub_match.group(1).strip() if sub_match else "N/A"
+    p_spec = spec_match.group(1).strip() if spec_match else "N/A"
+
+    # Case-insensitive matching — return canonical label from the list
+    cat_map = {v.lower(): v for v in CAT_LIST}
+    sub_map = {v.lower(): v for v in SUB_LIST}
+    spec_map = {v.lower(): v for v in SPEC_LIST}
+
+    final_cat = cat_map.get(p_cat.lower(), f"INVALID: {p_cat}")
+    final_sub = sub_map.get(p_sub.lower(), f"INVALID: {p_sub}")
+    final_spec = spec_map.get(p_spec.lower(), f"INVALID: {p_spec}")
+
+    return final_cat, final_sub, final_spec
+
+# ============================================================
+# --- 5. RESUME & EXECUTION LOOP ---
+# ============================================================
+processed_ids = set()
+if os.path.exists(OUTPUT_CSV):
+    existing_df = pd.read_csv(OUTPUT_CSV)
+    processed_ids = set(existing_df['ID'].astype(str).str.strip().tolist())
+
+with open(INPUT_JSON, "r", encoding="utf-8") as f:
+    data = json.load(f)
+    if isinstance(data, dict) and "data" in data: data = data["data"]
+
+buffer = []
+print(f"Resuming from sample {len(processed_ids)}. Target total: {len(data)}")
+
+for item in tqdm(data, desc="Llama-3.1 Mental Health Zero-Shot"):
+    current_id = str(item.get("ID", "Unknown")).strip()
+    if current_id in processed_ids:
+        continue
+
+    try:
+        title = item.get("Title", "N/A")
+        body = item.get("Body", "N/A")
+
+        # Body truncation — kept at 800 as per original
+        body_tokens = tokenizer(body, add_special_tokens=False)["input_ids"]
+        if len(body_tokens) > 800:
+            body = tokenizer.decode(body_tokens[:800]) + "... [truncated]"
+
+        conv_list = item.get("Conversation", [])
+        conv_history = "\n".join([f"{t['role']}: {t['message']}" for t in conv_list])
+
+        messages = [
+            {"role": "system", "content": SYSTEM_INSTR},
+            {"role": "user", "content": f"Title: {title}\nBody: {body}\n\nTranscript:\n{conv_history}"}
+        ]
+
+        input_ids = tokenizer.apply_chat_template(
+            messages,
+            add_generation_prompt=True,
+            return_tensors="pt"
+        ).to(model.device)
+
+        with torch.no_grad():
+            output_ids = model.generate(
+                input_ids,
+                max_new_tokens=100,
+                do_sample=False,
+                pad_token_id=tokenizer.pad_token_id,
+                eos_token_id=stop_id
+            )
+
+        gen_text = tokenizer.decode(output_ids[0][input_ids.shape[1]:], skip_special_tokens=True)
+        v_cat, v_sub, v_spec = parse_and_validate(gen_text)
+
+        buffer.append({
+            "ID": current_id,
+            "Actual_Category": item.get("Category"),
+            "Actual_Subcategory": item.get("Subcategory"),
+            "Actual_SpecificDisorder": item.get("SpecificDisorder"),
+            "Predicted_Category": v_cat,
+            "Predicted_Subcategory": v_sub,
+            "Predicted_SpecificDisorder": v_spec
+        })
+
+        if len(buffer) >= 50:
+            pd.DataFrame(buffer).to_csv(OUTPUT_CSV, mode='a', index=False, header=not os.path.exists(OUTPUT_CSV))
+            buffer = []
+
+    except Exception as e:
+        print(f"\n!!! Error on Sample {current_id}: {e} !!!")
+        continue
+
+if buffer:
+    pd.DataFrame(buffer).to_csv(OUTPUT_CSV, mode='a', index=False, header=not os.path.exists(OUTPUT_CSV))
+
+print("\nAll done! Predictions saved.")
